@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart-Contract Risk Analytics · Sylvan (Tung) Dao</title>
+  <meta name="description" content="Webacy Web3 Security Data Analytics externship: frequency, phi-coefficient correlation and hierarchical clustering of 32 risk tags across 1,093 smart contracts. English and Vietnamese.">
+  <meta property="og:title" content="Smart-Contract Risk Analytics · Sylvan Dao">
+  <meta property="og:description" content="Which smart-contract risks are most common, which travel together, and which risk profiles emerge across 1,093 contracts.">
+  <meta property="og:image" content="https://sylvandao.github.io/Webacy/assets/img/solution_en.png">
+  <meta property="og:url" content="https://sylvandao.github.io/Webacy/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sylvandao.github.io/Webacy/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <style>.figs.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } @media (max-width: 860px) { .figs.three { grid-template-columns: 1fr; } }</style>
+  <script>
+    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://sylvandao.github.io/">Sylvan Dao <span data-i18n="brand.sub">/ Smart-Contract Risk</span></a>
+    <nav class="links" aria-label="Site">
+      <a href="https://sylvandao.github.io/#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+      <a href="https://sylvandao.github.io/" data-i18n="nav.about">About</a>
+      <a href="https://github.com/sylvandao/Webacy">GitHub</a>
+    </nav>
+    <div class="toggles">
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="vi" aria-pressed="false">VI</button>
+      </div>
+      <button type="button" class="icon-btn" id="theme" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= LIST VIEW ================= -->
+  <div id="list-view" class="wrap layout">
+    <article class="content">
+      <p class="crumbs-top"><a href="https://sylvandao.github.io/#portfolio" data-i18n="nav.back">← Sylvan Dao · Portfolio</a></p>
+      <h1 class="page-title" data-i18n="list.title">Smart-Contract Risk Analytics</h1>
+      <p class="intro" data-i18n="list.intro">Which security risks show up most often in smart contracts, which ones come in pairs, and can contracts be sorted into a few risk profiles? Three analyses of 1,093 labelled contracts from the Web3 Security Data Analytics externship run by Webacy.</p>
+
+      <section class="cat" id="overview">
+        <h2 data-i18n="ov.title">Overview</h2>
+        <p class="cat-sub"><span data-i18n="ov.sub">Webacy externship on Extern · July–August 2024 · 4 weeks · Python</span> · <a href="https://github.com/sylvandao/Webacy">GitHub ↗</a></p>
+        <figure class="synth">
+          <a class="fig" href="assets/img/solution_en.png" data-src-en="assets/img/solution_en.png" data-src-vi="assets/img/solution_vi.png">
+            <img src="assets/img/solution_en.png" data-src-en="assets/img/solution_en.png" data-src-vi="assets/img/solution_vi.png" alt="Smart-contract risk tags: the four weeks, the ten most common tags and the main findings" width="1600" height="1030">
+          </a>
+          <figcaption data-i18n="ov.cap">The externship on one page: four steps, the ten most common risk tags and the findings. Click to enlarge.</figcaption>
+        </figure>
+      </section>
+
+      <section class="cat" id="analyses">
+        <h2 data-i18n="an.title">Analyses</h2>
+        <p class="cat-sub" data-i18n="an.sub">Three questions, one dataset. Open one for its method, results and figures.</p>
+        <div class="cards">
+          <a class="pcard" href="#a1">
+            <div class="thumb" data-thumb="a1" aria-hidden="true"></div>
+            <h3><span class="num">1</span> <span class="t" data-i18n="a1.t">Which risks are most common?</span></h3>
+            <p data-i18n="a1.tag">Frequency of 32 tags · pandas · seaborn</p>
+          </a>
+          <a class="pcard" href="#a2">
+            <div class="thumb" data-thumb="a2" aria-hidden="true"></div>
+            <h3><span class="num">2</span> <span class="t" data-i18n="a2.t">Which risks travel together?</span></h3>
+            <p data-i18n="a2.tag">Phi coefficient for every tag pair</p>
+          </a>
+          <a class="pcard" href="#a3">
+            <div class="thumb" data-thumb="a3" aria-hidden="true"></div>
+            <h3><span class="num">3</span> <span class="t" data-i18n="a3.t">Which risk profiles emerge?</span></h3>
+            <p data-i18n="a3.tag">Jaccard distance · Hierarchical clustering · SciPy</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="cat" id="dataset">
+        <h2 data-i18n="ds.title">Dataset</h2>
+        <p class="cat-sub" data-i18n="ds.sub">Labelled in weeks 1–2 by the externship participants, then compiled into one sheet. Every number on this site was recomputed from it.</p>
+        <dl class="toolkit">
+          <dt data-i18n="ds.k1">Contracts</dt><dd>1,093</dd>
+          <dt data-i18n="ds.k2">Chains</dt><dd>Ethereum 937 · Arbitrum 59 · Polygon 52 · Optimism 45</dd>
+          <dt data-i18n="ds.k3">Risk tags</dt><dd data-i18n="ds.v3">32 yes/no tags per contract; on average 4.7 are yes, and 195 contracts have none</dd>
+          <dt data-i18n="ds.k4">Sources</dt><dd data-i18n="ds.v4">Audit reports, blog posts and Q&amp;A threads, with a free-text rationale per contract</dd>
+          <dt data-i18n="ds.k5">Caveat</dt><dd data-i18n="ds.v5">A practice dataset: the counts describe it, not Web3 as a whole</dd>
+        </dl>
+        <div class="links-row"><a href="https://github.com/sylvandao/Webacy/blob/main/compiled_risk_data.xlsx" data-i18n="ds.dl">Dataset (XLSX) ↗</a></div>
+      </section>
+
+      <section class="cat" id="toolkit">
+        <h2 data-i18n="tk.title">Toolkit</h2>
+        <dl class="toolkit">
+          <dt data-i18n="tk.data">Data</dt><dd>Python · pandas · openpyxl · Google Colab</dd>
+          <dt data-i18n="tk.stats">Statistics</dt><dd data-i18n="tk.statsv">Frequency analysis · phi coefficient for binary variables</dd>
+          <dt data-i18n="tk.ml">Clustering</dt><dd data-i18n="tk.mlv">Jaccard and Hamming distance · hierarchical clustering (SciPy) · dendrogram cut · centroid profiles</dd>
+          <dt data-i18n="tk.viz">Charts</dt><dd>seaborn · matplotlib</dd>
+          <dt data-i18n="tk.domain">Domain</dt><dd data-i18n="tk.domainv">Smart-contract risks: exploitation, honeypots, hidden owners, transfer taxes, centralisation, re-entrancy</dd>
+        </dl>
+      </section>
+    </article>
+
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-title" data-i18n="toc.title">On this page</p>
+      <ul>
+        <li><a href="#overview" data-cat data-i18n="ov.title">Overview</a></li>
+        <li><a href="#analyses" data-cat data-i18n="an.title">Analyses</a></li>
+        <li><a href="#dataset" data-cat data-i18n="ds.title">Dataset</a></li>
+        <li><a href="#toolkit" data-cat data-i18n="tk.title">Toolkit</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- ================= DETAIL VIEW ================= -->
+  <div id="detail-view" hidden>
+    <div class="wrap crumbs"><a href="#top" data-i18n="nav.all">← All analyses</a> <span class="muted" data-i18n="nav.here">/ Smart-Contract Risk</span></div>
+
+    <section class="project" id="a1"><div class="wrap">
+      <div class="project-head">
+        <div>
+          <div class="eyebrow" data-i18n="a1.eye">Week 3 · Frequency</div>
+          <h2 data-i18n="a1.h">Which risks are most common?</h2>
+          <p class="muted" data-i18n="a1.lead">Every contract carries 32 yes/no tags. Counting the yes values per tag ranks the risks, and comparing that ranking with the security literature shows where this dataset differs from it.</p>
+          <div class="links-row">
+            <a href="https://github.com/sylvandao/Webacy/blob/main/Frequency_Analysis_of_Smart_Contract_Risks.ipynb" data-i18n="l.nb">Notebook ↗</a>
+            <a href="https://colab.research.google.com/github/sylvandao/Webacy/blob/main/Frequency_Analysis_of_Smart_Contract_Risks.ipynb" data-i18n="l.colab">Open in Colab ↗</a>
+            <a href="assets/key-findings.pdf" data-i18n="l.kf">Slides (PDF)</a>
+          </div>
+        </div>
+        <div>
+          <p class="mini" data-i18n="res">Key results</p>
+          <ul data-i18n="a1.res"><li><b>468 of 1,093</b> contracts are tagged exploitation, the most common risk. Audits, bug bounties and testing are the usual defences.</li><li><b>External dependencies rank third</b> (316), higher than the attention the literature gives them.</li><li><b>4.7 tags</b> per contract on average; 195 contracts have none.</li></ul>
+        </div>
+      </div>
+      <div class="gwp">
+        <h3 data-i18n="figs">Figures</h3>
+        <div class="figs">
+          <figure><a class="fig" href="assets/img/figs/freq-bars.jpg"><img src="assets/img/figs/freq-bars.jpg" alt="Bar chart of how many contracts carry each of the 32 risk tags" loading="lazy"></a><figcaption data-i18n="a1.c1">Notebook: contracts flagged for each of the 32 risk tags.</figcaption></figure>
+          <figure><a class="fig" href="assets/img/figs/slide-external-deps.jpg"><img src="assets/img/figs/slide-external-deps.jpg" alt="Slide explaining why external dependencies stood out" loading="lazy"></a><figcaption data-i18n="a1.c2">Slide: why external dependencies stood out, and what would explain it.</figcaption></figure>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="project" id="a2"><div class="wrap">
+      <div class="project-head">
+        <div>
+          <div class="eyebrow" data-i18n="a2.eye">Week 3 · Correlation</div>
+          <h2 data-i18n="a2.h">Which risks travel together?</h2>
+          <p class="muted" data-i18n="a2.lead">For two yes/no tags, the phi coefficient measures how much more often they appear on the same contract than chance would predict: 0 means unrelated, 1 means always together. It was computed for every pair of the 32 tags.</p>
+          <div class="links-row">
+            <a href="assets/key-findings.pdf" data-i18n="l.kf">Slides (PDF)</a>
+            <a href="https://github.com/sylvandao/Webacy/blob/main/Result.txt" data-i18n="l.ans">Written answers ↗</a>
+          </div>
+        </div>
+        <div>
+          <p class="mini" data-i18n="res">Key results</p>
+          <ul data-i18n="a2.res"><li><b>0.71</b> between buy tax and sell tax, the strongest pair: contracts that tax one side of a trade usually tax both.</li><li><b>0.60</b> between a modifiable anti-whale limit and modifiable slippage: owner controls over trading limits come together.</li><li><b>0.33</b> between hidden owner and airdrop scam: a moderate link that flags contracts for review, not proof of fraud.</li></ul>
+        </div>
+      </div>
+      <div class="gwp">
+        <h3 data-i18n="figs">Figures</h3>
+        <div class="figs">
+          <figure><a class="fig" href="assets/img/figs/slide-phi-heatmap.jpg"><img src="assets/img/figs/slide-phi-heatmap.jpg" alt="Heatmap of phi coefficients between all risk tags" loading="lazy"></a><figcaption data-i18n="a2.c1">Slide: phi coefficients between the risk tags, next to the buy tax and sell tax finding.</figcaption></figure>
+          <figure><a class="fig" href="assets/img/figs/slide-phi-findings.jpg"><img src="assets/img/figs/slide-phi-findings.jpg" alt="Slide on the hidden owner and airdrop scam correlation" loading="lazy"></a><figcaption data-i18n="a2.c2">Slide: reading the hidden owner and airdrop scam link with care.</figcaption></figure>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="project" id="a3"><div class="wrap">
+      <div class="project-head">
+        <div>
+          <div class="eyebrow" data-i18n="a3.eye">Week 4 · Clustering</div>
+          <h2 data-i18n="a3.h">Which risk profiles emerge?</h2>
+          <p class="muted" data-i18n="a3.lead">Three tags (hidden owner, honeypot, exploitation) turn each contract into a short yes/no vector. Jaccard distance compares the vectors, hierarchical clustering builds the dendrogram, and cutting it at distance 5 gives four groups.</p>
+          <div class="links-row">
+            <a href="https://github.com/sylvandao/Webacy/blob/main/Clustering_Analysis_of_Smart_Contract_Risk_tags.ipynb" data-i18n="l.nb">Notebook ↗</a>
+            <a href="https://colab.research.google.com/github/sylvandao/Webacy/blob/main/Clustering_Analysis_of_Smart_Contract_Risk_tags.ipynb" data-i18n="l.colab">Open in Colab ↗</a>
+            <a href="assets/cluster-analysis.pdf" data-i18n="l.ca">Slides (PDF)</a>
+          </div>
+        </div>
+        <div>
+          <p class="mini" data-i18n="res">Key results</p>
+          <ul data-i18n="a3.res"><li><b>535</b> contracts with none of the three risks.</li><li><b>349</b> with exploitation only.</li><li><b>45</b> honeypots, 56% of them also tagged exploitation.</li><li><b>164</b> hidden owners with mixed risks: 30% honeypots, 57% exploitation.</li></ul>
+        </div>
+      </div>
+      <div class="gwp">
+        <h3 data-i18n="figs">Figures</h3>
+        <div class="figs three">
+          <figure><a class="fig" href="assets/img/figs/dendrogram.jpg"><img src="assets/img/figs/dendrogram.jpg" alt="Hierarchical clustering dendrogram" loading="lazy"></a><figcaption data-i18n="a3.c1">Dendrogram of the 1,093 contracts.</figcaption></figure>
+          <figure><a class="fig" href="assets/img/figs/cluster-sizes.jpg"><img src="assets/img/figs/cluster-sizes.jpg" alt="Histogram of cluster sizes" loading="lazy"></a><figcaption data-i18n="a3.c2">Contracts per cluster.</figcaption></figure>
+          <figure><a class="fig" href="assets/img/figs/centroids.jpg"><img src="assets/img/figs/centroids.jpg" alt="Heatmap of cluster centroids" loading="lazy"></a><figcaption data-i18n="a3.c3">Share of each risk within each cluster.</figcaption></figure>
+        </div>
+        <p class="muted" style="margin-top:14px;font-size:.9rem" data-i18n="a3.note">Method note: the linkage used Ward's method, which assumes Euclidean distances; average or complete linkage is the stricter match for Jaccard, and Hamming distance is a reasonable alternative when every tag should weigh the same. Three tags only, so "none of the three" does not mean "no risk".</p>
+      </div>
+    </div></section>
+
+    <div class="wrap"><nav class="pager" id="pager" aria-label="Previous and next analysis"></nav></div>
+  </div>
+</main>
+
+<dialog id="lightbox" aria-label="Figure"><figure><img alt=""><figcaption></figcaption></figure></dialog>
+
+<footer><div class="wrap">
+  <span>© <span id="year">2026</span> Tung (Sylvan) Dao · <a href="https://sylvandao.github.io/">sylvandao.github.io</a> · <a href="https://www.linkedin.com/in/sylvandao/">LinkedIn</a> · <a href="https://github.com/sylvandao">GitHub</a></span>
+  <span data-i18n="footer.note">Externship work for Webacy, published with notebooks, slides and data. Hosted free on GitHub Pages.</span>
+</div></footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/thumbs.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

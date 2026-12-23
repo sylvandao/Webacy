@@ -1,6 +1,6 @@
 # Smart-contract risk analytics · Webacy externship
 
-**English** · [Tiếng Việt](README.vi.md)
+**English** · [Tiếng Việt](README.vi.md) · **[Website](https://sylvandao.github.io/Webacy/)**
 
 Which security risks show up most often in smart contracts, which ones come in pairs, and can contracts be sorted into a few risk profiles? This repository answers those questions for 1,093 contracts on Ethereum, Arbitrum, Polygon and Optimism, each labelled with 32 yes/no risk tags during the four-week **Web3 Security Data Analytics** externship run by [Webacy](https://www.webacy.com/) on Extern (July–August 2024).
 
@@ -44,7 +44,8 @@ All numbers above were recomputed from [`compiled_risk_data.xlsx`](compiled_risk
 | [`Key findings.pdf`](Key%20findings.pdf) | Slide deck: frequency and correlation findings |
 | [`Cluster Analysis_Tung Dao_Webacy.pdf`](Cluster%20Analysis_Tung%20Dao_Webacy.pdf) | Slide deck: cluster analysis |
 | [`Result.txt`](Result.txt) · [`Result Interpretation.txt`](Result%20Interpretation.txt) | Written answers for weeks 3 and 4 |
-| [`tools/`](tools/) | Source of the summary image (`python tools/render_synthesis.py`, needs Chrome) |
+| [`tools/`](tools/) | Source of the summary image (`python tools/render_synthesis.py`, needs Chrome) and a site check (`python tools/check_site.py`) |
+| [`docs/`](docs/) | The website, served by GitHub Pages |
 
 ## Notes on method
 

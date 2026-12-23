@@ -1,6 +1,6 @@
 # Phân tích rủi ro hợp đồng thông minh · Thực tập tại Webacy
 
-[English](README.md) · **Tiếng Việt**
+[English](README.md) · **Tiếng Việt** · **[Trang web](https://sylvandao.github.io/Webacy/?lang=vi)**
 
 Rủi ro bảo mật nào xuất hiện nhiều nhất trong hợp đồng thông minh, rủi ro nào đi theo cặp, và có thể xếp các hợp đồng vào vài nhóm hồ sơ rủi ro không? Kho mã này trả lời các câu hỏi đó cho 1.093 hợp đồng trên Ethereum, Arbitrum, Polygon và Optimism, mỗi hợp đồng được gán 32 nhãn rủi ro có/không trong chương trình thực tập bốn tuần **Web3 Security Data Analytics** của [Webacy](https://www.webacy.com/) trên nền tảng Extern (tháng 7–8/2024).
 
@@ -44,7 +44,8 @@ Mọi số liệu trên được tính lại từ [`compiled_risk_data.xlsx`](co
 | [`Key findings.pdf`](Key%20findings.pdf) | Slide: phát hiện về tần suất và tương quan |
 | [`Cluster Analysis_Tung Dao_Webacy.pdf`](Cluster%20Analysis_Tung%20Dao_Webacy.pdf) | Slide: phân tích cụm |
 | [`Result.txt`](Result.txt) · [`Result Interpretation.txt`](Result%20Interpretation.txt) | Bài trả lời viết cho tuần 3 và 4 (tiếng Anh) |
-| [`tools/`](tools/) | Mã nguồn hình tóm tắt (`python tools/render_synthesis.py`, cần Chrome) |
+| [`tools/`](tools/) | Mã nguồn hình tóm tắt (`python tools/render_synthesis.py`, cần Chrome) và kiểm tra trang web (`python tools/check_site.py`) |
+| [`docs/`](docs/) | Trang web, do GitHub Pages phục vụ |
 
 ## Ghi chú về phương pháp
 
