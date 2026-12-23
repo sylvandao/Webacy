@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart-contract risk analytics synthesis</title>
+<!-- Rendered to assets/solution_{en,vi}.png by tools/render_synthesis.py (1600x1030 CSS px at 2x).
+     Every number below was recomputed from compiled_risk_data.xlsx. -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  body { font: 17px/1.45 Inter, "Helvetica Neue", Helvetica, Arial, sans-serif; color: #191919; -webkit-font-smoothing: antialiased; }
+  #sheet { width: 1600px; height: 1030px; padding: 34px 48px 40px; position: relative; overflow: hidden; }
+  .eyebrow { font-size: 15px; font-weight: 700; color: #1b64be; letter-spacing: .02em; margin: 0 0 6px; }
+  h1 { font-size: 34px; letter-spacing: -.02em; margin: 0 0 6px; line-height: 1.15; }
+  .sub { font-size: 18px; color: #5c5c5c; margin: 0 0 20px; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+  .step-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .dot { width: 38px; height: 38px; border-radius: 50%; background: #257de0; color: #fff; font-weight: 700; font-size: 19px; display: grid; place-items: center; flex: none; }
+  .arrow { flex: 1; height: 2px; background: #c8c8c8; position: relative; margin-right: -14px; }
+  .arrow::after { content: ""; position: absolute; right: -2px; top: -5px; border: 6px solid transparent; border-left: 9px solid #c8c8c8; }
+  .step h2 { font-size: 22px; margin: 0; letter-spacing: -.01em; line-height: 1.2; }
+  .rowlabel { font-size: 14px; font-weight: 700; color: #5c5c5c; margin: 12px 0 6px; }
+  .plain { background: #e6f0fc; border-radius: 12px; padding: 12px 16px; font-size: 16.5px; height: 112px; line-height: 1.4; }
+  .hood { border: 1.5px solid #cfcfcf; border-radius: 12px; padding: 11px 16px; font-size: 14.5px; height: 150px; }
+  .hood p { margin: 0 0 5px; line-height: 1.32; }
+  hr { border: 0; border-top: 1px solid #e3e3de; margin: 20px 0 16px; }
+  .bottom { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; }
+  .bottom h3 { font-size: 22px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .chart-sub { font-size: 14px; color: #5c5c5c; margin: 0 0 8px; }
+  .finds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; margin-top: 12px; }
+  .find { border: 1.5px solid #cfcfcf; border-radius: 12px; padding: 9px 14px; height: 140px; }
+  .find b { display: block; font-size: 23px; letter-spacing: -.01em; color: #1b64be; line-height: 1.2; }
+  .find span { font-size: 14.5px; display: block; line-height: 1.36; margin-top: 4px; }
+  .foot { position: absolute; left: 48px; right: 48px; bottom: 14px; font-size: 13px; color: #8a8a8a; }
+  svg text { font-family: inherit; }
+</style>
+</head>
+<body>
+<div id="sheet">
+  <p class="eyebrow" data-k="eyebrow">Webacy · Web3 Security Data Analytics Externship · July–August 2024</p>
+  <h1 data-k="title">Smart-contract risk tags: what is common, what travels together, which profiles emerge</h1>
+  <p class="sub" data-k="sub">1,093 smart contracts on Ethereum, Arbitrum, Polygon and Optimism, each labelled with 32 yes/no risk tags. Python, pandas, SciPy, seaborn.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-top"><div class="dot">1</div><div class="arrow"></div></div>
+      <h2 data-k="s1">Label</h2>
+      <div class="rowlabel" data-k="plain">In plain words</div>
+      <div class="plain" data-k="p1">Read audit reports and developer posts about a contract, then mark which known risks apply to it.</div>
+      <div class="rowlabel" data-k="hood">Under the hood</div>
+      <div class="hood" data-k="h1"><p>32 binary risk tags per contract</p><p>Sources: audit sites, blog posts, Q&amp;A threads</p><p>Free-text rationale per contract</p><p>4 chains, 1,093 contracts</p></div>
+    </div>
+    <div class="step">
+      <div class="step-top"><div class="dot">2</div><div class="arrow"></div></div>
+      <h2 data-k="s2">Validate</h2>
+      <div class="rowlabel" data-k="plain">In plain words</div>
+      <div class="plain" data-k="p2">Check the labels other participants applied, so the shared dataset can be trusted before analysis.</div>
+      <div class="rowlabel" data-k="hood">Under the hood</div>
+      <div class="hood" data-k="h2"><p>Peer review of applied labels</p><p>One compiled dataset, 38 columns</p><p>Tags complete; rationale text missing in 392 rows</p><p>pandas profiling: types, nulls, counts</p></div>
+    </div>
+    <div class="step">
+      <div class="step-top"><div class="dot">3</div><div class="arrow"></div></div>
+      <h2 data-k="s3">Count and correlate</h2>
+      <div class="rowlabel" data-k="plain">In plain words</div>
+      <div class="plain" data-k="p3">Find which risks appear most often and which ones tend to show up on the same contract.</div>
+      <div class="rowlabel" data-k="hood">Under the hood</div>
+      <div class="hood" data-k="h3"><p>Frequency of every tag</p><p>Phi coefficient for each tag pair</p><p>Average 4.7 tags per contract; 195 with none</p><p>pandas, seaborn</p></div>
+    </div>
+    <div class="step">
+      <div class="step-top"><div class="dot">4</div></div>
+      <h2 data-k="s4">Profile</h2>
+      <div class="rowlabel" data-k="plain">In plain words</div>
+      <div class="plain" data-k="p4">Group contracts with similar risk patterns into a few profiles a security team can act on.</div>
+      <div class="rowlabel" data-k="hood">Under the hood</div>
+      <div class="hood" data-k="h4"><p>Tags: hidden owner, honeypot, exploitation</p><p>Jaccard distance between contracts</p><p>Hierarchical clustering, dendrogram cut</p><p>SciPy, matplotlib</p></div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="bottom">
+    <div>
+      <h3 data-k="b1">The ten most common risk tags</h3>
+      <p class="chart-sub" data-k="b1s">Contracts flagged, out of 1,093. Orange: more common than the literature suggested.</p>
+      <svg width="760" height="284" viewBox="0 0 760 284" id="bars"></svg>
+    </div>
+    <div>
+      <h3 data-k="b2">Findings</h3>
+      <div class="finds">
+        <div class="find"><b data-k="f1b">468 of 1,093</b><span data-k="f1">contracts carry the exploitation tag, the most common risk. Audits, bug bounties and testing are the usual defences.</span></div>
+        <div class="find"><b data-k="f2b">φ = 0.71</b><span data-k="f2">between buy tax and sell tax, the strongest pair: contracts that tax one side of a trade usually tax both.</span></div>
+        <div class="find"><b data-k="f3b">φ = 0.33</b><span data-k="f3">between hidden owner and airdrop scam: a moderate link that flags contracts for review, not proof of fraud.</span></div>
+        <div class="find"><b data-k="f4b">4 risk profiles</b><span data-k="f4">535 with none of the three clustered risks · 349 exploitation only · 45 honeypots · 164 hidden owners with mixed risks.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot" data-k="foot">Practice dataset labelled by externship participants: counts describe this dataset, not all of Web3. Recomputed from compiled_risk_data.xlsx.</div>
+</div>
+<script>
+const VI = {
+  eyebrow: 'Webacy · Chương trình thực tập Phân tích Dữ liệu Bảo mật Web3 · Tháng 7–8/2024',
+  title: 'Rủi ro hợp đồng thông minh: loại nào phổ biến, loại nào đi cùng nhau, nhóm hồ sơ nào xuất hiện',
+  sub: '1.093 hợp đồng thông minh trên Ethereum, Arbitrum, Polygon và Optimism, mỗi hợp đồng được gán 32 nhãn rủi ro có/không. Python, pandas, SciPy, seaborn.',
+  s1: 'Gán nhãn', s2: 'Kiểm định', s3: 'Đếm và tương quan', s4: 'Lập hồ sơ',
+  plain: 'Nói đơn giản', hood: 'Bên trong',
+  p1: 'Đọc báo cáo kiểm toán và bài viết của lập trình viên về một hợp đồng, rồi đánh dấu những rủi ro đã biết áp dụng cho nó.',
+  p2: 'Kiểm tra nhãn do các học viên khác gán, để bộ dữ liệu chung đáng tin cậy trước khi phân tích.',
+  p3: 'Tìm rủi ro nào xuất hiện nhiều nhất và rủi ro nào hay xuất hiện trên cùng một hợp đồng.',
+  p4: 'Gom các hợp đồng có mẫu rủi ro giống nhau thành vài nhóm hồ sơ để đội bảo mật xử lý.',
+  h1: '<p>32 nhãn rủi ro nhị phân mỗi hợp đồng</p><p>Nguồn: trang kiểm toán, blog, diễn đàn hỏi đáp</p><p>Giải thích bằng văn bản cho từng hợp đồng</p><p>4 chuỗi, 1.093 hợp đồng</p>',
+  h2: '<p>Kiểm tra chéo nhãn đã gán</p><p>Một bộ dữ liệu tổng hợp, 38 cột</p><p>Nhãn đầy đủ; 392 dòng thiếu phần giải thích</p><p>Kiểm tra bằng pandas: kiểu, giá trị thiếu, tần suất</p>',
+  h3: '<p>Tần suất của từng nhãn</p><p>Hệ số phi cho từng cặp nhãn</p><p>Trung bình 4,7 nhãn mỗi hợp đồng; 195 không có nhãn nào</p><p>pandas, seaborn</p>',
+  h4: '<p>Nhãn: chủ sở hữu ẩn, honeypot, khai thác</p><p>Khoảng cách Jaccard giữa các hợp đồng</p><p>Phân cụm phân cấp, cắt dendrogram</p><p>SciPy, matplotlib</p>',
+  b1: 'Mười nhãn rủi ro phổ biến nhất', b1s: 'Số hợp đồng bị gắn nhãn, trên 1.093. Màu cam: phổ biến hơn mức tài liệu thường nêu.',
+  b2: 'Phát hiện',
+  f1b: '468 trên 1.093', f1: 'hợp đồng có nhãn khai thác (exploitation), rủi ro phổ biến nhất. Kiểm toán, bug bounty và kiểm thử là cách phòng vệ thường dùng.',
+  f2b: 'φ = 0,71', f3b: 'φ = 0,33',
+  f2: 'giữa thuế mua và thuế bán, cặp mạnh nhất: hợp đồng đánh thuế một chiều giao dịch thường đánh thuế cả hai chiều.',
+  f3: 'giữa chủ sở hữu ẩn và lừa đảo airdrop: mối liên hệ vừa phải, đáng để rà soát chứ chưa phải bằng chứng gian lận.',
+  f4b: '4 nhóm hồ sơ rủi ro', f4: '535 không có rủi ro nào trong ba rủi ro được phân cụm · 349 chỉ có khai thác · 45 honeypot · 164 chủ sở hữu ẩn kèm rủi ro hỗn hợp.',
+  foot: 'Bộ dữ liệu thực hành do học viên gán nhãn: số liệu mô tả bộ dữ liệu này, không đại diện cho toàn bộ Web3. Tính lại từ compiled_risk_data.xlsx.',
+};
+const vi = new URLSearchParams(location.search).get('lang') === 'vi';
+if (vi) {
+  document.documentElement.lang = 'vi';
+  document.querySelectorAll('[data-k]').forEach((el) => { if (VI[el.dataset.k]) el.innerHTML = VI[el.dataset.k]; });
+}
+// Top-10 tag frequencies (recomputed from compiled_risk_data.xlsx)
+(function () {
+  const data = [['exploitation', 468], ['bad_contract', 373], ['external_dependencies', 316], ['centralized_risk_medium', 283], ['owner_change_balance', 222],
+    ['centralized_risk_high', 205], ['reentrancy_without_eth_transfer', 199], ['can_take_back_ownership', 194], ['centralized_risk_low', 190], ['hidden_owner', 164]];
+  const L = 250, W = 440, rowH = 26, max = 500;
+  let s = '';
+  [0, 100, 200, 300, 400, 500].forEach((v) => {
+    const x = L + (v / max) * W;
+    s += `<line x1="${x}" x2="${x}" y1="0" y2="${data.length * rowH}" stroke="#ececea"/>`;
+    s += `<text x="${x}" y="${data.length * rowH + 16}" text-anchor="middle" font-size="12" fill="#8a8a8a">${v}</text>`;
+  });
+  data.forEach(([k, v], i) => {
+    const y = i * rowH, w = (v / max) * W, col = k === 'external_dependencies' ? '#f47230' : '#257de0';
+    s += `<text x="${L - 10}" y="${y + rowH / 2}" text-anchor="end" dominant-baseline="middle" font-size="14" fill="#191919" font-family="ui-monospace, Menlo, monospace">${k}</text>`;
+    s += `<path d="M${L},${y + 5} h${w - 4} a4,4 0 0 1 4,4 v${rowH - 18} a4,4 0 0 1 -4,4 h-${w - 4} z" fill="${col}"/>`;
+    s += `<text x="${L + w + 8}" y="${y + rowH / 2}" dominant-baseline="middle" font-size="14" font-weight="700" fill="#191919">${v}</text>`;
+  });
+  document.getElementById('bars').innerHTML = s;
+})();
+</script>
+</body>
+</html>
